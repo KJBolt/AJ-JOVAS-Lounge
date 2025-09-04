@@ -2,11 +2,12 @@
 <templates id="ajlounge_pos_kitchen_receipt_templates" xml:space="preserve">
     <t t-name="AJLounge.BarReceiptScreen" owl="1">
         <div class="main-container">
-            <div class="col-12 col-md-8 col-lg-6 col-xl-4">
-                <div class="body">
-                    <div class="back_button" t-on-click="back"><i class="fa fa-chevron-left"></i> Back</div>
+            <t t-if="state.order_lines &amp;&amp; state.order_lines.length > 0">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+                    <div class="body">
+                        <div class="back_button" t-on-click="back"><i class="fa fa-chevron-left"></i> Back</div>
 
-                    <div class="first-section">
+                        <div class="first-section">
                         <h2 class="kitchen_receipt_title">BAR RECEIPT</h2>
                         <p class="time"><t t-esc="state.order_hour"/> : <t t-set="formatted_minute" t-value="state.order_minute &lt; 10 ? '0' + state.order_minute : state.order_minute"/><t t-esc="formatted_minute"/> PM</p>
                     </div>
@@ -57,6 +58,15 @@
                     Print Receipt
                 </button>
             </div>
+            </t>
+            <t t-else="">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+                    <div class="body">
+                        <div class="back_button" t-on-click="back"><i class="fa fa-chevron-left"></i> Back</div>
+                        <p class="no-order-text">No order selected</p>
+                    </div>
+                </div>
+            </t>
         </div>
     </t>
 </templates>
