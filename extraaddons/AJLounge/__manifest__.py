@@ -1,0 +1,27 @@
+{
+    'name': 'AJ Lounge',
+    'category': 'Point of Sale',
+    'author': 'GeoiWorks',
+    'version': '17.0.1.0.2',
+    'sequence': 1,
+    'license': 'LGPL-3',
+    'summary': 'Pos customization for AJ Lounge',
+    'description': """os customization for AJ Lounge.""",
+    'depends': ['point_of_sale', 'pos_restaurant'],
+    'data': [],
+    'assets': {
+        'point_of_sale._assets_pos': [
+            'AJLounge/static/src/js/kitchen_receipt.js',
+            'AJLounge/static/src/xml/kitchen_receipt.xml',
+            'AJLounge/static/src/xml/custom_pos_buttons.xml',
+            'AJLounge/static/src/js/custom_pos_buttons.js',
+            'AJLounge/static/src/css/kitchen_receipt.css',
+            'AJLounge/static/src/js/bar_receipt.js',
+            'AJLounge/static/src/xml/bar_receipt.xml',
+            'AJLounge/static/src/js/grill_receipt.js',
+            'AJLounge/static/src/xml/grill_receipt.xml',
+        ],
+    },
+    'installable': True,
+    'application': True,
+}

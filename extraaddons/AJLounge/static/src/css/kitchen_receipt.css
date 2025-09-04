@@ -1,0 +1,110 @@
+.main-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 95vh;
+    overflow-y: scroll;
+}
+
+.first-section{
+    margin-bottom: 20px;
+}
+
+.first-section .time{
+    font-size: 18px;
+    text-align: center;
+}
+
+.first-section .kitchen_receipt_title{
+    font-size: 20px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.body{
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.back_button{
+    cursor: pointer;
+}
+
+.fa-chevron-left{
+    font-size: 16px;
+    color: black;
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+.text-asterics{
+    color: black;
+    text-align: center;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.order-content{
+    width: 100%;
+}
+
+.order-summary-title{
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.order-item{
+    display: flex;
+    justify-content: space-between;
+    height: auto;
+}
+
+.item-left{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.second-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.second-section p{
+    text-align: center;
+    margin: 1px 0px;
+    font-size: 18px;
+}
+
+.second-section p:nth-child(2){
+    font-size: 15px;
+}
+
+
+
+.additional-note-title{
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.additional-note p{
+    font-size: 16px;
+}
+
+.print-btn{
+    background-color: black;
+    color: white;
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.print-btn p{
+    text-align: center;
+}

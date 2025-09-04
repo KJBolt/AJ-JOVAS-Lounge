@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="ajlounge_pos_kitchen_receipt_templates" xml:space="preserve">
+    <t t-name="AJLounge.BarReceiptScreen" owl="1">
+        <div class="main-container">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+                <div class="body">
+                    <div class="back_button" t-on-click="back"><i class="fa fa-chevron-left"></i> Back</div>
+
+                    <div class="first-section">
+                        <h2 class="kitchen_receipt_title">BAR RECEIPT</h2>
+                        <p class="time"><t t-esc="state.order_hour"/> : <t t-set="formatted_minute" t-value="state.order_minute &lt; 10 ? '0' + state.order_minute : state.order_minute"/><t t-esc="formatted_minute"/> PM</p>
+                    </div>
+
+                    <div class="second-section">
+                        <p>Table: 56</p>
+                        <p>Cashier: <t t-esc="state.cashier"/></p>
+                    </div>
+                    <hr/>
+
+                    <!-- Order Content -->
+                    <div class="order-content">
+                        <h2 class="order-summary-title">Order Summary</h2>
+                        <t t-foreach="state.order_lines" t-as="orderline" t-key="orderline.id">
+                            <div class="order-item">
+                                <div class="item-left">
+                                    <p class="quantity"><t t-esc="orderline.quantity"/></p>
+                                    <p class="product_name"><t t-esc="orderline.product.name"/></p>
+                                </div>
+                                <div>
+                                    <p class="price">GHS <t t-esc="orderline.price"/></p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <hr/>
+
+                    <!-- Additional Note -->
+                    <div>
+                        <t t-foreach="state.order_lines" t-as="orderline" t-key="orderline.id">
+                            <t t-if="orderline.note">
+                                <div class="additional-note">
+                                    <h2 class="additional-note-title">Internal Note for <t t-esc="orderline.product.name"/></h2>
+                                    <div>
+                                        <p>
+                                            <t t-esc="orderline.note"/>
+                                        </p>
+                                    </div>
+                                    <hr/>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                    
+                </div>
+
+                <button class="print-btn">
+                    Print Receipt
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>
